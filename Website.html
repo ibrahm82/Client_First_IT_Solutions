@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en" class="Dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client First IT Solutions | Next-Gen Managed IT & AI Operations</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0D14',
+                        darkSlate: '#121824',
+                        darkCard: '#1A2234',
+                        electricCyan: '#00F2FE',
+                        neonBlue: '#0072FF',
+                        glowingViolet: '#7F00FF',
+                        emeraldSuccess: '#10B981'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 25px rgba(0, 242, 254, 0.35)',
+                        'neon-blue': '0 0 25px rgba(0, 114, 255, 0.35)',
+                        'glass-glow': '0 8px 32px 0 rgba(0, 242, 254, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0D14;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(18, 24, 36, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 12px 35px -10px rgba(0, 242, 254, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #FFFFFF 0%, #00F2FE 60%, #0072FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-neon {
+            background: linear-gradient(135deg, #00F2FE 0%, #4FACFE 50%, #7F00FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-glow {
+            position: relative;
+            background: linear-gradient(135deg, #00F2FE 0%, #0072FF 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0D14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1A2234;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F2FE;
+        }
+
+        /* Modal backdrop transition */
+        .modal-active {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-electricCyan selection:text-obsidian">
+
+    <!-- Interactive Background Particles -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <canvas id="particleCanvas" class="w-full h-full opacity-40"></canvas>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,242,254,0.06)_0,transparent_75%)]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    </div>
+
+    <!-- Header / Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-electricCyan via-neonBlue to-glowingViolet flex items-center justify-center shadow-lg shadow-electricCyan/20">
+                    <i class="fa-solid fa-microchip text-obsidian text-xl font-black"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl sm:text-2xl font-black tracking-wider text-white leading-none">Client First IT Solutions<span class="text-electricCyan">AI</span></span>
+                    <span class="text-[9px] uppercase tracking-widest text-gray-400 font-semibold mt-0.5"></span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav Items -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-electricCyan bg-gray-800/60 border border-electricCyan/30">
+                    <i class="fa-solid fa-house mr-2 text-xs"></i>Home
+                </button>
+                <button onclick="navigateTo('about')" id="nav-about" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-300 hover:text-white hover:bg-gray-800/40">
+                    <i class="fa-solid fa-circle-info mr-2 text-xs"></i>About Us
+                </button>
+                <button onclick="navigateTo('services')" id="nav-services" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-300 hover:text-white hover:bg-gray-800/40">
+                    <i class="fa-solid fa-cubes mr-2 text-xs"></i>Services
+                </button>
+                <button onclick="navigateTo('leadership')" id="nav-leadership" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-300 hover:text-white hover:bg-gray-800/40">
+                    <i class="fa-solid fa-user-tie mr-2 text-xs"></i>Leadership
+                </button>
+                <button onclick="navigateTo('contact')" id="nav-contact" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-gray-300 hover:text-white hover:bg-gray-800/40">
+                    <i class="fa-solid fa-headset mr-2 text-xs"></i>Contact Us
+                </button>
+            </nav>
+
+            <!-- Quick Assessment Action CTA -->
+            <div class="hidden lg:flex items-center gap-4">
+                <button onclick="navigateTo('contact')" class="btn-glow px-5 py-2.5 rounded-xl text-obsidian font-extrabold text-xs tracking-wider uppercase flex items-center gap-2">
+                    <span>Schedule AI Audit</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-white p-2 text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobileDrawer" class="hidden md:hidden glass-panel border-b border-gray-800 px-4 pt-3 pb-6 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-electricCyan bg-gray-800/50">
+                <i class="fa-solid fa-house mr-3"></i>Home
+            </button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800/40">
+                <i class="fa-solid fa-circle-info mr-3"></i>About Us
+            </button>
+            <button onclick="navigateTo('services'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800/40">
+                <i class="fa-solid fa-cubes mr-3"></i>Services
+            </button>
+            <button onclick="navigateTo('leadership'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800/40">
+                <i class="fa-solid fa-user-tie mr-3"></i>Leadership
+            </button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800/40">
+                <i class="fa-solid fa-headset mr-3"></i>Contact Us
+            </button>
+            <div class="pt-2">
+                <button onclick="navigateTo('contact'); toggleMobileMenu()" class="w-full btn-glow py-3 rounded-xl text-obsidian font-bold text-center text-xs uppercase tracking-wider">
+                    Schedule AI Audit
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow">
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <section id="page-home" class="page-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+            
+            <!-- Hero Banner -->
+            <div class="text-center max-w-4xl mx-auto space-y-6">
+                
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-electricCyan/30 text-electricCyan text-xs sm:text-sm font-semibold tracking-wide uppercase shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-electricCyan animate-ping"></span>
+                    Autonomous AI Ops • Enterprise Managed IT 24/7/365
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight">
+                    Next-Generation <span class="text-gradient-neon">AI-Driven</span> IT Infrastructure
+                </h1>
+
+                <!-- Dynamic Typing Subtitle -->
+                <p class="text-lg sm:text-xl text-gray-300 font-light leading-relaxed min-h-[3rem]">
+                    Empowering global enterprise networks with <span id="typingText" class="text-electricCyan font-semibold typing-cursor"></span>
+                </p>
+
+                <!-- Hero CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <button onclick="navigateTo('services')" class="w-full sm:w-auto btn-glow px-8 py-4 rounded-xl text-obsidian font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-bolt"></i> Explore AI Solutions
+                    </button>
+                    <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel text-white hover:text-electricCyan border border-gray-700 hover:border-electricCyan transition-all font-semibold text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Calculate AI ROI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Metrics & Live Stats Counter -->
+            <div class="mt-16 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="glass-panel p-6 rounded-2xl text-center border-t-2 border-electricCyan">
+                    <div class="text-3xl sm:text-4xl font-black text-white mb-1"><span class="counter" data-target="99">0</span>.99%</div>
+                    <p class="text-xs sm:text-sm text-gray-400 font-medium">Uptime Guarantee (SLA)</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center border-t-2 border-neonBlue">
+                    <div class="text-3xl sm:text-4xl font-black text-white mb-1"><span class="counter" data-target="70">0</span>%</div>
+                    <p class="text-xs sm:text-sm text-gray-400 font-medium">MTTR Auto-Reduction</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center border-t-2 border-glowingViolet">
+                    <div class="text-3xl sm:text-4xl font-black text-white mb-1"><span class="counter" data-target="15">0</span>s</div>
+                    <p class="text-xs sm:text-sm text-gray-400 font-medium">Avg L1 Ticket Resolution</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl text-center border-t-2 border-emeraldSuccess">
+                    <div class="text-3xl sm:text-4xl font-black text-white mb-1">$<span class="counter" data-target="5">0</span>.4M+</div>
+                    <p class="text-xs sm:text-sm text-gray-400 font-medium">Avg Enterprise Client Savings</p>
+                </div>
+            </div>
+
+            <!-- Interactive Quick Solution Finder -->
+            <div class="mt-20 sm:mt-24 glass-panel p-6 sm:p-10 rounded-3xl border border-gray-800">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-electricCyan text-xs font-bold uppercase tracking-widest">Interactive Tool</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Select Your Enterprise Challenge</h2>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-2">Choose your primary operational pain point to see how Client First IT Solutions instantly maps autonomous solutions.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <button onclick="selectChallenge('ticketOverload')" id="btn-ticketOverload" class="challenge-btn p-5 rounded-2xl glass-panel text-left border border-electricCyan/50 bg-gray-800/60 transition-all">
+                        <div class="text-electricCyan text-2xl mb-2"><i class="fa-solid fa-headset"></i></div>
+                        <h4 class="font-bold text-white text-base">Overwhelmed IT Desk</h4>
+                        <p class="text-xs text-gray-400 mt-1">L1 & L2 agents flooded with password resets & access tickets.</p>
+                    </button>
+
+                    <button onclick="selectChallenge('unplannedDowntime')" id="btn-unplannedDowntime" class="challenge-btn p-5 rounded-2xl glass-panel text-left border border-gray-800 hover:border-electricCyan/50 transition-all">
+                        <div class="text-neonBlue text-2xl mb-2"><i class="fa-solid fa-server"></i></div>
+                        <h4 class="font-bold text-white text-base">Unplanned Outages</h4>
+                        <p class="text-xs text-gray-400 mt-1">Sudden cloud infrastructure crashes and memory bottlenecks.</p>
+                    </button>
+
+                    <button onclick="selectChallenge('securityGaps')" id="btn-securityGaps" class="challenge-btn p-5 rounded-2xl glass-panel text-left border border-gray-800 hover:border-electricCyan/50 transition-all">
+                        <div class="text-glowingViolet text-2xl mb-2"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4 class="font-bold text-white text-base">Zero-Day Security Vulnerabilities</h4>
+                        <p class="text-xs text-gray-400 mt-1">Unpatched endpoints and slow threat incident isolation.</p>
+                    </button>
+                </div>
+
+                <!-- Solution Display Result -->
+                <div id="solutionDisplay" class="bg-darkCard/90 p-6 rounded-2xl border border-electricCyan/30 flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-16 h-16 rounded-2xl bg-electricCyan/10 text-electricCyan flex items-center justify-center text-3xl shrink-0">
+                        <i id="solutionIcon" class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="flex-grow space-y-1 text-center md:text-left">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-electricCyan" id="solutionTag">Recommended AI Architecture</span>
+                        <h3 class="text-xl font-bold text-white" id="solutionTitle">Autonomous L1/L2 Service Desk Engine</h3>
+                        <p class="text-xs sm:text-sm text-gray-300" id="solutionDesc">Integrates LLM agents into Slack, Teams, and ServiceNow to execute automatic identity verification, password resets, and user role provisioning within 10 seconds.</p>
+                    </div>
+                    <button onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-electricCyan/20 hover:bg-electricCyan/30 text-electricCyan font-bold text-xs uppercase tracking-wider border border-electricCyan/40 transition-all shrink-0">
+                        Deploy Solution
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: ABOUT US ================= -->
+        <section id="page-about" class="page-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-electricCyan text-xs font-bold uppercase tracking-widest">Who We Are</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Engineering Autonomous IT Resilience</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Founded with a vision to eliminate technical debt and operational latency by uniting deep enterprise IT operational experience with self-learning neural networks.</p>
+            </div>
+
+            <!-- Vision, Mission & Values -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-electricCyan/10 text-electricCyan flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Global Vision</h3>
+                    <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">To pioneer self-healing infrastructure where outages are neutralized autonomously prior to impacting end-user productivity.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-neonBlue/10 text-neonBlue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Enterprise Mission</h3>
+                    <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">To equip enterprise leaders with intelligent agent workflows, predictive AIOps telemetry, and military-grade SecOps automation.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-glowingViolet/10 text-glowingViolet flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Core Values</h3>
+                    <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">AI-First Speed, Absolute Data Confidentiality, Uncompromising SLA Reliability, and Continuous Neural Optimization.</p>
+                </div>
+            </div>
+
+            <!-- Global Operations & Delivery Hubs -->
+            <div class="glass-panel p-8 sm:p-10 rounded-3xl border border-gray-800 text-center space-y-8">
+                <div>
+                    <span class="text-electricCyan text-xs font-bold uppercase tracking-widest">Global Network</span>
+                    <h3 class="text-2xl font-bold text-white mt-1">24/7 Global Delivery Command Centers</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Multi-region NOC & SOC operations delivering millisecond-latency global support.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="p-5 rounded-2xl bg-darkCard/80 border border-gray-800 hover:border-electricCyan transition-all">
+                        <div class="text-electricCyan text-2xl mb-2"><i class="fa-solid fa-location-dot"></i></div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Chennai, India</h4>
+                        <p class="text-[11px] text-gray-400 mt-1">Global AI R&D & Delivery Hub</p>
+                        <span class="inline-block mt-3 px-2 py-1 bg-electricCyan/10 text-electricCyan text-[10px] rounded font-semibold">Active Engine</span>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-darkCard/80 border border-gray-800 hover:border-neonBlue transition-all">
+                        <div class="text-neonBlue text-2xl mb-2"><i class="fa-solid fa-location-dot"></i></div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Bengaluru, India</h4>
+                        <p class="text-[11px] text-gray-400 mt-1">Cloud SecOps Center</p>
+                        <span class="inline-block mt-3 px-2 py-1 bg-neonBlue/10 text-neonBlue text-[10px] rounded font-semibold">Active Engine</span>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-darkCard/80 border border-gray-800 hover:border-glowingViolet transition-all">
+                        <div class="text-glowingViolet text-2xl mb-2"><i class="fa-solid fa-location-dot"></i></div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Austin, USA</h4>
+                        <p class="text-[11px] text-gray-400 mt-1">Americas Enterprise Sales</p>
+                        <span class="inline-block mt-3 px-2 py-1 bg-glowingViolet/10 text-glowingViolet text-[10px] rounded font-semibold">Active Engine</span>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-darkCard/80 border border-gray-800 hover:border-emeraldSuccess transition-all">
+                        <div class="text-emeraldSuccess text-2xl mb-2"><i class="fa-solid fa-location-dot"></i></div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">London, UK</h4>
+                        <p class="text-[11px] text-gray-400 mt-1">EMEA Compliance & Support</p>
+                        <span class="inline-block mt-3 px-2 py-1 bg-emeraldSuccess/10 text-emeraldSuccess text-[10px] rounded font-semibold">Active Engine</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: SERVICES ================= -->
+        <section id="page-services" class="page-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-electricCyan text-xs font-bold uppercase tracking-widest">Capabilities</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">AI-Enabled Enterprise IT Portfolio</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Architected for frictionless enterprise integration, zero-trust security, and real-time operational efficiency.</p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- Service 1 -->
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover flex flex-col justify-between border border-gray-800">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-electricCyan/10 text-electricCyan flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">AI Autonomous Helpdesk</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">Autonomous L1/L2 natural language ticket resolution. Executes password resets, employee onboarding access, and software licensing.</p>
+                    </div>
+                    <button onclick="openServiceModal('helpdesk')" class="w-full py-3 rounded-xl bg-gray-800/80 hover:bg-electricCyan hover:text-obsidian text-electricCyan font-bold text-xs uppercase tracking-wider border border-electricCyan/30 transition-all flex items-center justify-center gap-2">
+                        <span>Learn Specs</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover flex flex-col justify-between border border-gray-800">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-neonBlue/10 text-neonBlue flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Predictive AIOps Infrastructure</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">Real-time machine learning telemetry across multi-cloud servers to predict and auto-remediate hardware or OS failure bottlenecks.</p>
+                    </div>
+                    <button onclick="openServiceModal('predictive')" class="w-full py-3 rounded-xl bg-gray-800/80 hover:bg-neonBlue hover:text-obsidian text-neonBlue font-bold text-xs uppercase tracking-wider border border-neonBlue/30 transition-all flex items-center justify-center gap-2">
+                        <span>Learn Specs</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover flex flex-col justify-between border border-gray-800">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-glowingViolet/10 text-glowingViolet flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-cloud-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Multi-Cloud SecOps & Migration</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">Seamless workload migration across AWS, Azure, and GCP with continuous automated cost-optimization and compliance guardrails.</p>
+                    </div>
+                    <button onclick="openServiceModal('cloud')" class="w-full py-3 rounded-xl bg-gray-800/80 hover:bg-glowingViolet hover:text-obsidian text-glowingViolet font-bold text-xs uppercase tracking-wider border border-glowingViolet/30 transition-all flex items-center justify-center gap-2">
+                        <span>Learn Specs</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover flex flex-col justify-between border border-gray-800">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emeraldSuccess/10 text-emeraldSuccess flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Enterprise Generative AI Workflows</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">Private custom RAG (Retrieval-Augmented Generation) deployment over proprietary enterprise databases and API endpoints.</p>
+                    </div>
+                    <button onclick="openServiceModal('genai')" class="w-full py-3 rounded-xl bg-gray-800/80 hover:bg-emeraldSuccess hover:text-obsidian text-emeraldSuccess font-bold text-xs uppercase tracking-wider border border-emeraldSuccess/30 transition-all flex items-center justify-center gap-2">
+                        <span>Learn Specs</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover flex flex-col justify-between border border-gray-800">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-electricCyan/10 text-electricCyan flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-shield-virus"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Autonomous Patching & Threat Cyber Defense</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">Zero-day threat mitigation, automated endpoint isolation, and continuous remote device vulnerability updates.</p>
+                    </div>
+                    <button onclick="openServiceModal('cyber')" class="w-full py-3 rounded-xl bg-gray-800/80 hover:bg-electricCyan hover:text-obsidian text-electricCyan font-bold text-xs uppercase tracking-wider border border-electricCyan/30 transition-all flex items-center justify-center gap-2">
+                        <span>Learn Specs</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-panel p-8 rounded-3xl glass-panel-hover flex flex-col justify-between border border-gray-800">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-neonBlue/10 text-neonBlue flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Intelligent RPA & Process Automation</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">Automating complex back-office workflows, ERP data synchronization, and legacy system API bridging.</p>
+                    </div>
+                    <button onclick="openServiceModal('rpa')" class="w-full py-3 rounded-xl bg-gray-800/80 hover:bg-neonBlue hover:text-obsidian text-neonBlue font-bold text-xs uppercase tracking-wider border border-neonBlue/30 transition-all flex items-center justify-center gap-2">
+                        <span>Learn Specs</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: LEADERSHIP ================= -->
+        <section id="page-leadership" class="page-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-electricCyan text-xs font-bold uppercase tracking-widest">Executive Board</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Pioneers in Autonomous IT</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Combining decades of global IT service delivery experience with industry-leading Artificial Intelligence research.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Leader 1 -->
+                <div class="glass-panel rounded-3xl p-6 text-center glass-panel-hover border border-gray-800">
+                    <div class="relative w-32 h-32 mx-auto mb-6 rounded-2xl overflow-hidden border-2 border-electricCyan p-1">
+                        <img src="https://placehold.co/300x300/121824/00F2FE?text=Dr.+Karthik" alt="CEO Avatar" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Dr. Karthik Sundaram</h3>
+                    <p class="text-electricCyan text-xs font-bold uppercase tracking-wider mb-4">Founder & Chief Executive Officer</p>
+                    <p class="text-gray-400 text-xs sm:text-sm line-clamp-3 mb-6">Former Vice President of Infrastructure Architecture. 20+ years of expertise in neural networks and global enterprise operations.</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <button onclick="openLeaderBio('karthik')" class="px-4 py-2 rounded-xl bg-gray-800 text-xs font-bold text-white hover:text-electricCyan transition-all border border-gray-700">View Leadership Profile</button>
+                        <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-electricCyan text-lg"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Leader 2 -->
+                <div class="glass-panel rounded-3xl p-6 text-center glass-panel-hover border border-gray-800">
+                    <div class="relative w-32 h-32 mx-auto mb-6 rounded-2xl overflow-hidden border-2 border-neonBlue p-1">
+                        <img src="https://placehold.co/300x300/121824/0072FF?text=Sarah+J." alt="CTO Avatar" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Sarah Jenkins</h3>
+                    <p class="text-neonBlue text-xs font-bold uppercase tracking-wider mb-4">Chief Technology Officer</p>
+                    <p class="text-gray-400 text-xs sm:text-sm line-clamp-3 mb-6">Ex-Principal Cloud Architect. Specialist in multi-region failover clusters and proprietary enterprise LLM fine-tuning.</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <button onclick="openLeaderBio('sarah')" class="px-4 py-2 rounded-xl bg-gray-800 text-xs font-bold text-white hover:text-neonBlue transition-all border border-gray-700">View Leadership Profile</button>
+                        <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-neonBlue text-lg"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Leader 3 -->
+                <div class="glass-panel rounded-3xl p-6 text-center glass-panel-hover border border-gray-800">
+                    <div class="relative w-32 h-32 mx-auto mb-6 rounded-2xl overflow-hidden border-2 border-glowingViolet p-1">
+                        <img src="https://placehold.co/300x300/121824/7F00FF?text=Rajesh+V." alt="COO Avatar" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Rajesh Venkat</h3>
+                    <p class="text-glowingViolet text-xs font-bold uppercase tracking-wider mb-4">Chief Operating Officer</p>
+                    <p class="text-gray-400 text-xs sm:text-sm line-clamp-3 mb-6">22+ years directing global NOC and SecOps teams for Fortune 100 enterprise clients across US, EU, and India.</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <button onclick="openLeaderBio('rajesh')" class="px-4 py-2 rounded-xl bg-gray-800 text-xs font-bold text-white hover:text-glowingViolet transition-all border border-gray-700">View Leadership Profile</button>
+                        <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-glowingViolet text-lg"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: CONTACT & ROI CALCULATOR ================= -->
+        <section id="page-contact" class="page-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Contact Form Section -->
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-electricCyan text-xs font-bold uppercase tracking-widest">Connect With Us</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Transform Your Enterprise IT Ops</h2>
+                        <p class="text-gray-400 text-xs sm:text-sm mt-2">Submit your details and an Enterprise AI Specialist will reach out within 15 minutes.</p>
+                    </div>
+
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="glass-panel p-6 sm:p-8 rounded-3xl border border-gray-800 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1">Full Name *</label>
+                                <input type="text" id="formName" required class="w-full bg-darkSlate border border-gray-700 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-electricCyan transition-all" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1">Corporate Email *</label>
+                                <input type="email" id="formEmail" required class="w-full bg-darkSlate border border-gray-700 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-electricCyan transition-all" placeholder="john@enterprise.com">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1">Company Name</label>
+                                <input type="text" id="formCompany" class="w-full bg-darkSlate border border-gray-700 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-electricCyan transition-all" placeholder="Global Corp Inc">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1">Primary Interest</label>
+                                <select id="formService" class="w-full bg-darkSlate border border-gray-700 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-electricCyan transition-all">
+                                    <option value="AI Helpdesk">AI Autonomous Helpdesk</option>
+                                    <option value="AIOps Infrastructure">Predictive AIOps Monitoring</option>
+                                    <option value="Cloud SecOps">Multi-Cloud SecOps</option>
+                                    <option value="Enterprise GenAI">Custom Enterprise GenAI</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 mb-1">Project Details & Objectives *</label>
+                            <textarea id="formMessage" rows="4" required class="w-full bg-darkSlate border border-gray-700 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-electricCyan transition-all" placeholder="Describe your team size, support desk volume, or current cloud setup..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-glow py-4 rounded-xl text-obsidian font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                            <span>Request AI Infrastructure Audit</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Interactive IT Savings Calculator -->
+                <div class="space-y-6">
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-electricCyan/30 relative overflow-hidden">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-electricCyan/20 text-electricCyan flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Interactive IT ROI Calculator</h3>
+                                <p class="text-xs text-gray-400">Estimate your annual financial savings with Client First IT Solutions.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- User Count Slider -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-2">
+                                    <span class="text-gray-300">Total Enterprise End-Users:</span>
+                                    <span class="text-electricCyan font-bold" id="userVal">1,200</span>
+                                </div>
+                                <input type="range" id="userSlider" min="200" max="15000" step="100" value="1200" oninput="calculateSavings()" class="w-full accent-electricCyan cursor-pointer">
+                            </div>
+
+                            <!-- Monthly Tickets Slider -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-2">
+                                    <span class="text-gray-300">Avg Monthly Support Tickets:</span>
+                                    <span class="text-electricCyan font-bold" id="ticketVal">3,000</span>
+                                </div>
+                                <input type="range" id="ticketSlider" min="500" max="30000" step="250" value="3000" oninput="calculateSavings()" class="w-full accent-electricCyan cursor-pointer">
+                            </div>
+
+                            <!-- Downtime Hours Slider -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-2">
+                                    <span class="text-gray-300">Unplanned Downtime (Hours / Year):</span>
+                                    <span class="text-electricCyan font-bold" id="downtimeVal">45 hrs</span>
+                                </div>
+                                <input type="range" id="downtimeSlider" min="5" max="200" step="5" value="45" oninput="calculateSavings()" class="w-full accent-electricCyan cursor-pointer">
+                            </div>
+
+                            <!-- Result Display -->
+                            <div class="p-5 rounded-2xl bg-darkCard/90 border border-gray-800 space-y-3">
+                                <div class="flex justify-between items-center text-xs border-b border-gray-800 pb-2">
+                                    <span class="text-gray-400">Automated L1 Ticket Share:</span>
+                                    <span class="font-bold text-white">~ 84%</span>
+                                </div>
+                                <div class="flex justify-between items-center text-xs border-b border-gray-800 pb-2">
+                                    <span class="text-gray-400">Support Hours Saved / Year:</span>
+                                    <span class="font-bold text-white" id="hoursSaved">15,120 hrs</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-electricCyan uppercase tracking-widest block mb-1">Projected Annual Net Savings</span>
+                                    <div class="text-3xl sm:text-4xl font-black text-white" id="savingsDisplay">$378,000</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Cards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-panel p-4 rounded-2xl border border-gray-800">
+                            <h4 class="font-bold text-white text-xs sm:text-sm"><i class="fa-solid fa-building text-electricCyan mr-2"></i>Global Delivery Center</h4>
+                            <p class="text-[11px] text-gray-400 mt-1">Client First IT Solutions Tech Tower<br>Chennai & Bengaluru, India</p>
+                        </div>
+                        <div class="glass-panel p-4 rounded-2xl border border-gray-800">
+                            <h4 class="font-bold text-white text-xs sm:text-sm"><i class="fa-solid fa-phone text-neonBlue mr-2"></i>Enterprise Support</h4>
+                            <p class="text-[11px] text-gray-400 mt-1">+1 (800) 555-Client First IT Solutions<br>contact@Client First IT Solutions.com</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating AI Assistant Chatbot Widget -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Chat Launcher Toggle -->
+        <button id="chatToggleBtn" onclick="toggleChatbot()" class="w-14 h-14 rounded-full btn-glow flex items-center justify-center text-obsidian text-2xl shadow-2xl focus:outline-none">
+            <i id="chatIcon" class="fa-solid fa-robot"></i>
+        </button>
+
+        <!-- Chat Window Drawer -->
+        <div id="chatWindow" class="hidden absolute bottom-18 right-0 w-[90vw] sm:w-[380px] glass-panel rounded-3xl border border-electricCyan/40 shadow-2xl flex flex-col overflow-hidden transition-all duration-300">
+            <!-- Header -->
+            <div class="p-4 bg-darkCard/90 border-b border-gray-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-electricCyan/20 text-electricCyan flex items-center justify-center text-sm font-bold">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-xs">Client First IT Solutions Operational Assistant</h4>
+                        <span class="text-[10px] text-electricCyan flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-electricCyan animate-ping"></span> Live Agent Online
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleChatbot()" class="text-gray-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Messages Stream -->
+            <div id="chatMessages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs">
+                <div class="bg-gray-800/80 p-3 rounded-2xl rounded-tl-none max-w-[88%] text-gray-200">
+                    Hello! I am Client First IT Solutions's autonomous support assistant. How can I assist your enterprise IT infrastructure today?
+                </div>
+            </div>
+
+            <!-- Quick Suggestion Prompts -->
+            <div class="p-2 bg-darkCard/50 border-t border-gray-800/60 flex gap-1.5 overflow-x-auto">
+                <button onclick="sendQuickPrompt('How fast is L1 ticket resolution?')" class="text-[10px] whitespace-nowrap px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 hover:text-electricCyan border border-gray-700">Ticket Speed?</button>
+                <button onclick="sendQuickPrompt('Calculate ROI for 2000 users')" class="text-[10px] whitespace-nowrap px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 hover:text-electricCyan border border-gray-700">ROI Calculation</button>
+                <button onclick="sendQuickPrompt('Connect with Solution Architect')" class="text-[10px] whitespace-nowrap px-2.5 py-1 rounded-full bg-gray-800 text-gray-300 hover:text-electricCyan border border-gray-700">Human Expert</button>
+            </div>
+
+            <!-- Input Form -->
+            <div class="p-3 bg-darkCard/90 border-t border-gray-800 flex items-center gap-2">
+                <input type="text" id="chatInput" placeholder="Type prompt or question..." onkeydown="if(event.key === 'Enter') sendChatMessage()" class="w-full bg-gray-800/60 border border-gray-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-electricCyan">
+                <button onclick="sendChatMessage()" class="px-3 py-2 rounded-xl bg-electricCyan text-obsidian font-bold text-xs"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Detail Modal Window -->
+    <div id="serviceModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel max-w-xl w-full rounded-3xl p-6 sm:p-8 border border-electricCyan/40 relative space-y-6">
+            <button onclick="closeServiceModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="flex items-center gap-4">
+                <div id="modalIcon" class="w-14 h-14 rounded-2xl bg-electricCyan/20 text-electricCyan flex items-center justify-center text-3xl shrink-0">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div>
+                    <h3 id="modalTitle" class="text-2xl font-bold text-white">Service Title</h3>
+                    <span id="modalCategory" class="text-xs font-semibold text-electricCyan uppercase tracking-widest">Enterprise Architecture Spec</span>
+                </div>
+            </div>
+
+            <p id="modalDescription" class="text-gray-300 text-xs sm:text-sm leading-relaxed">Detailed service description...</p>
+
+            <div class="bg-darkCard/90 p-4 rounded-2xl border border-gray-800 space-y-2">
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider">Key Technological Capabilities:</h4>
+                <ul id="modalFeatures" class="text-xs text-gray-400 space-y-1.5 list-disc list-inside">
+                    <!-- Dynamic Features List -->
+                </ul>
+            </div>
+
+            <div class="flex gap-4 pt-2">
+                <button onclick="closeServiceModal(); navigateTo('contact')" class="w-full btn-glow py-3 rounded-xl text-obsidian font-bold text-xs uppercase tracking-wider text-center">
+                    Request Architecture Proposal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leader Bio Modal Window -->
+    <div id="leaderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-neonBlue/40 relative space-y-6">
+            <button onclick="closeLeaderModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="text-center space-y-2">
+                <h3 id="leaderName" class="text-2xl font-bold text-white">Leader Name</h3>
+                <p id="leaderRole" class="text-xs font-bold text-neonBlue uppercase tracking-widest">Executive Designation</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-darkCard/90 p-4 rounded-2xl border border-gray-800">
+                    <h4 class="text-xs font-bold text-neonBlue uppercase tracking-wider mb-2"><i class="fa-solid fa-quote-left mr-2"></i>AI Vision & Philosophy</h4>
+                    <p id="leaderPhilosophy" class="text-xs text-gray-300 italic">"Quote..."</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Executive Background</h4>
+                    <p id="leaderBio" class="text-xs text-gray-400 leading-relaxed">Detailed bio...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Confirmation Banner -->
+    <div id="toast" class="fixed top-24 right-6 z-50 hidden glass-panel border border-electricCyan px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-electricCyan text-xl"></i>
+        <span id="toastMsg" class="text-xs font-semibold text-white">Action successful!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 glass-panel border-t border-gray-800/80 mt-16 sm:mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-electricCyan to-glowingViolet flex items-center justify-center">
+                            <i class="fa-solid fa-microchip text-obsidian text-sm font-black"></i>
+                        </div>
+                        <span class="text-lg font-black text-white">Client First IT Solutions<span class="text-electricCyan">AI</span></span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Pioneering autonomous enterprise IT operations, self-healing multi-cloud infrastructure, and generative AI workflow transformations.
+                    </p>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Navigation</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><button onclick="navigateTo('home')" class="hover:text-electricCyan">Home Overview</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-electricCyan">About Client First IT Solutions</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-electricCyan">Enterprise Services</button></li>
+                        <li><button onclick="navigateTo('leadership')" class="hover:text-electricCyan">Executive Leadership</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-electricCyan">Contact & Audit</button></li>
+                    </ul>
+                </div>
+
+                <!-- Core Solutions -->
+                <div>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Core Solutions</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><button onclick="navigateTo('services')" class="hover:text-electricCyan">Autonomous L1/L2 Helpdesk</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-electricCyan">Predictive AIOps Infrastructure</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-electricCyan">Multi-Cloud SecOps</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-electricCyan">Enterprise GenAI Integration</button></li>
+                    </ul>
+                </div>
+
+                <!-- Live NOC Status -->
+                <div>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Live System Status</h4>
+                    <div class="p-3 rounded-xl bg-darkCard border border-gray-800 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-gray-400">Global NOC Engines:</span>
+                            <span class="text-emeraldSuccess font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emeraldSuccess animate-pulse"></span> 100% Operational</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-gray-400">Avg Global Latency:</span>
+                            <span class="text-electricCyan font-bold">11.4ms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800/60 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 Client First IT Solutions Inc. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-gray-400">Privacy Policy</a>
+                    <a href="#" class="hover:text-gray-400">Terms of Service</a>
+                    <a href="#" class="hover:text-gray-400">Security Architecture</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ================= SPA TAB ROUTING SYSTEM ================= */
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            // Show active page
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Update Nav Buttons State
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('text-electricCyan', 'bg-gray-800/60', 'border', 'border-electricCyan/30');
+                btn.classList.add('text-gray-300');
+            });
+
+            const activeBtn = document.getElementById(`nav-${pageId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-300');
+                activeBtn.classList.add('text-electricCyan', 'bg-gray-800/60', 'border', 'border-electricCyan/30');
+            }
+
+            // Update URL Hash without reload
+            window.location.hash = pageId;
+
+            // Smooth scroll top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle browser URL hash change
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (['home', 'about', 'services', 'leadership', 'contact'].includes(hash)) {
+                navigateTo(hash);
+            }
+        });
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileDrawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+        /* ================= HERO TYPING EFFECT ================= */
+        const typingWords = ["Autonomous AI Helpdesks", "Predictive Cloud Operations", "Self-Healing Security Infrastructure", "Enterprise GenAI Workflows"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentWord = typingWords[wordIndex];
+            const targetElement = document.getElementById('typingText');
+            
+            if (!targetElement) return;
+
+            if (isDeleting) {
+                targetElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                targetElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % typingWords.length;
+                setTimeout(typeEffect, 500);
+            } else {
+                setTimeout(typeEffect, isDeleting ? 40 : 80);
+            }
+        }
+
+        /* ================= SOLUTION FINDER LOGIC ================= */
+        const solutionsMap = {
+            ticketOverload: {
+                title: "Autonomous L1/L2 Service Desk Engine",
+                desc: "Integrates LLM agents into Slack, Teams, and ServiceNow to execute automatic identity verification, password resets, and user role provisioning within 10 seconds.",
+                icon: "fa-robot",
+                tag: "High Ticket Volume Solution"
+            },
+            unplannedDowntime: {
+                title: "Predictive System Maintenance Engine",
+                desc: "Uses real-time telemetry and anomaly detection models across servers, cloud infrastructure, and endpoints to identify potential hardware or OS failures up to 72 hours before impact.",
+                icon: "fa-chart-line",
+                tag: "Zero-Downtime Architecture"
+            },
+            securityGaps: {
+                title: "Zero-Trust Behavioral Cyber Defense Agent",
+                desc: "Continuously evaluates user behavior, dynamic device postures, and network packets to instantly isolate rogue endpoint threats and block unauthorized data exfiltration.",
+                icon: "fa-shield-halved",
+                tag: "Automated Cybersecurity Protection"
+            }
+        };
+
+        function selectChallenge(key) {
+            document.querySelectorAll('.challenge-btn').forEach(btn => {
+                btn.classList.remove('border-electricCyan/50', 'bg-gray-800/60');
+                btn.classList.add('border-gray-800');
+            });
+
+            const selectedBtn = document.getElementById(`btn-${key}`);
+            if(selectedBtn) {
+                selectedBtn.classList.add('border-electricCyan/50', 'bg-gray-800/60');
+            }
+
+            const data = solutionsMap[key];
+            if (data) {
+                document.getElementById('solutionTitle').textContent = data.title;
+                document.getElementById('solutionDesc').textContent = data.desc;
+                document.getElementById('solutionIcon').className = `fa-solid ${data.icon}`;
+                document.getElementById('solutionTag').textContent = data.tag;
+            }
+        }
+
+        /* ================= ROI CALCULATOR LOGIC ================= */
+        function calculateSavings() {
+            const users = parseInt(document.getElementById('userSlider').value);
+            const tickets = parseInt(document.getElementById('ticketSlider').value);
+            const downtime = parseInt(document.getElementById('downtimeSlider').value);
+
+            document.getElementById('userVal').textContent = users.toLocaleString();
+            document.getElementById('ticketVal').textContent = tickets.toLocaleString();
+            document.getElementById('downtimeVal').textContent = downtime + ' hrs';
+
+            // Formula: (tickets * 84% automated * 0.5 hrs per ticket * $25/hr) + (downtime * $2,500 cost/hr prevented)
+            const automatedTickets = tickets * 0.84;
+            const annualSupportHoursSaved = Math.round(automatedTickets * 0.5 * 12);
+            const supportCostSavings = annualSupportHoursSaved * 25;
+            const downtimeSavings = downtime * 2000;
+            const totalSavings = supportCostSavings + downtimeSavings;
+
+            document.getElementById('hoursSaved').textContent = annualSupportHoursSaved.toLocaleString() + ' hrs';
+            document.getElementById('savingsDisplay').textContent = '$' + totalSavings.toLocaleString();
+        }
+
+        /* ================= SERVICES MODAL SYSTEM ================= */
+        const serviceModalData = {
+            helpdesk: {
+                title: "AI Autonomous Helpdesk",
+                desc: "Operates 24/7 across Microsoft Teams, Slack, and web portals. Understands natural language context to resolve support tickets instantly without human intervention.",
+                features: [
+                    "Under 10-second first response & resolution SLA",
+                    "Automated Active Directory access & identity provisioning",
+                    "Deep bidirectional integration with ServiceNow, Jira, Zendesk",
+                    "Supports 30+ enterprise languages natively"
+                ]
+            },
+            predictive: {
+                title: "Predictive AIOps Infrastructure",
+                desc: "Proactively listens to system telemetry, CPU spikes, and network latency to eliminate crashes before they affect end-users.",
+                features: [
+                    "72-hour advance outage prediction warning",
+                    "Self-executing memory purge and server restart scripts",
+                    "Hardware lifecycle degrade analytics",
+                    "Hybrid cloud & on-premise datacenter telemetry"
+                ]
+            },
+            cloud: {
+                title: "Multi-Cloud SecOps & Migration",
+                desc: "Automates multi-cloud governance across AWS, Azure, and GCP while enforcing continuous compliance and cost optimization.",
+                features: [
+                    "Dynamic cloud cost reduction up to 35%",
+                    "Real-time SOC2, ISO27001, HIPAA compliance auditing",
+                    "Automated disaster recovery failover clusters",
+                    "Kubernetes pod auto-scaling and node optimization"
+                ]
+            },
+            genai: {
+                title: "Enterprise Generative AI Workflows",
+                desc: "Deploy completely private, secure LLM RAG pipelines trained exclusively on your internal databases and internal SOP documentation.",
+                features: [
+                    "Zero external LLM data leak risk",
+                    "Proprietary vector database indexing",
+                    "API connectors into enterprise SAP, Salesforce, and Oracle ERPs",
+                    "Fine-tuned domain model customization"
+                ]
+            },
+            cyber: {
+                title: "Autonomous Patching & Threat Cyber Defense",
+                desc: "Continuous zero-trust authorization and automated remote endpoint threat neutralization.",
+                features: [
+                    "Micro-segmentation threat isolation within milliseconds",
+                    "Zero-touch remote device patching",
+                    "Ransomware behavioral blocking",
+                    "Real-time vulnerability telemetry dashboard"
+                ]
+            },
+            rpa: {
+                title: "Intelligent RPA & Process Automation",
+                desc: "Replaces repetitive manual data entry and back-office administrative tasks with intelligent autonomous software bots.",
+                features: [
+                    "Legacy desktop application API creation",
+                    "Automated invoice processing & data extraction",
+                    "Cross-department ERP sync workflows",
+                    "Detailed audit logging & error handling"
+                ]
+            }
+        };
+
+        function openServiceModal(key) {
+            const data = serviceModalData[key];
+            if(!data) return;
+
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDescription').textContent = data.desc;
+
+            const list = document.getElementById('modalFeatures');
+            list.innerHTML = '';
+            data.features.forEach(f => {
+                const li = document.createElement('li');
+                li.textContent = f;
+                list.appendChild(li);
+            });
+
+            document.getElementById('serviceModal').classList.remove('hidden');
+        }
+
+        function closeServiceModal() {
+            document.getElementById('serviceModal').classList.add('hidden');
+        }
+
+        /* ================= LEADERSHIP MODAL SYSTEM ================= */
+        const leaderModalData = {
+            karthik: {
+                name: "Dr. Karthik Sundaram",
+                role: "Founder & Chief Executive Officer",
+                philosophy: "The ultimate peak of enterprise IT infrastructure is total autonomy—systems that heal themselves silently, letting businesses focus purely on innovation.",
+                bio: "Dr. Sundaram earned his Ph.D. in Computer Science & Distributed Systems. He spent two decades scaling IT delivery centers across Chennai, Bengaluru, and Silicon Valley for global Fortune 50 enterprises."
+            },
+            sarah: {
+                name: "Sarah Jenkins",
+                role: "Chief Technology Officer",
+                philosophy: "Artificial Intelligence is not a replacement for human intellect; it is the force multiplier that eliminates operational friction.",
+                bio: "Sarah previously served as Principal Cloud Security Architect. She specializes in high-throughput multi-region server clusters and enterprise LLM vector pipeline design."
+            },
+            rajesh: {
+                name: "Rajesh Venkat",
+                role: "Chief Operating Officer",
+                philosophy: "SLA reliability is calculated in milliseconds. Our global NOC operations ensure uninterrupted uptime for world-leading brands.",
+                bio: "Rajesh has directed 24/7 global IT support operations for over 22 years across US, Europe, and Asia-Pacific delivery centers."
+            }
+        };
+
+        function openLeaderBio(key) {
+            const data = leaderModalData[key];
+            if(!data) return;
+
+            document.getElementById('leaderName').textContent = data.name;
+            document.getElementById('leaderRole').textContent = data.role;
+            document.getElementById('leaderPhilosophy').textContent = `"${data.philosophy}"`;
+            document.getElementById('leaderBio').textContent = data.bio;
+
+            document.getElementById('leaderModal').classList.remove('hidden');
+        }
+
+        function closeLeaderModal() {
+            document.getElementById('leaderModal').classList.add('hidden');
+        }
+
+        /* ================= FLOATING CHATBOT SIMULATOR ================= */
+        function toggleChatbot() {
+            const win = document.getElementById('chatWindow');
+            win.classList.toggle('hidden');
+        }
+
+        function sendQuickPrompt(promptText) {
+            document.getElementById('chatInput').value = promptText;
+            sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if(!text) return;
+
+            const box = document.getElementById('chatMessages');
+
+            // User Message Bubble
+            const userBubble = document.createElement('div');
+            userBubble.className = 'bg-electricCyan/20 text-electricCyan p-3 rounded-2xl rounded-tr-none max-w-[88%] ml-auto font-medium';
+            userBubble.textContent = text;
+            box.appendChild(userBubble);
+
+            input.value = '';
+            box.scrollTop = box.scrollHeight;
+
+            // Simulated AI Agent Response
+            setTimeout(() => {
+                const aiBubble = document.createElement('div');
+                aiBubble.className = 'bg-gray-800/80 p-3 rounded-2xl rounded-tl-none max-w-[88%] text-gray-200';
+
+                let reply = "I can certainly assist with that! Our Client First IT Solutions platform integrates seamlessly with your current IT infrastructure in under 48 hours.";
+                const lower = text.toLowerCase();
+
+                if (lower.includes('speed') || lower.includes('ticket') || lower.includes('resolution')) {
+                    reply = "Our autonomous AI helpdesk resolves typical L1/L2 requests (like password resets & software access) in under 10 seconds with zero queue time!";
+                } else if (lower.includes('roi') || lower.includes('calculate') || lower.includes('cost')) {
+                    reply = "An enterprise with 1,200 users saves approximately $375,000+ per year in ticket overhead and downtime prevention!";
+                } else if (lower.includes('human') || lower.includes('architect') || lower.includes('connect')) {
+                    reply = "Connecting you to an Enterprise Solution Architect! Please fill out the form on our Contact Us page for immediate assistance.";
+                }
+
+                aiBubble.textContent = reply;
+                box.appendChild(aiBubble);
+                box.scrollTop = box.scrollHeight;
+            }, 600);
+        }
+
+        /* ================= CONTACT FORM & TOAST ================= */
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = "Audit request received! A Client First IT Solutions Senior Architect will contact you shortly.";
+            toast.classList.remove('hidden');
+
+            document.getElementById('contactForm').reset();
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        /* ================= STATS COUNTER ANIMATION ================= */
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const speed = Math.max(1, target / 40);
+
+                const updateCount = () => {
+                    count += speed;
+                    if(count < target) {
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        /* ================= BACKGROUND PARTICLE CANVAS ================= */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const particles = [];
+        const particleCount = Math.min(Math.floor(window.innerWidth / 18), 70);
+
+        for(let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                color: Math.random() > 0.5 ? '#00F2FE' : '#0072FF'
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for(let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                // Connect nearby node particles
+                for(let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if(dist < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${1 - dist / 130 * 0.75})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        /* ================= INITIALIZATION ================= */
+        window.onload = function() {
+            // Check Hash route or default to home
+            const hash = window.location.hash.replace('#', '');
+            if (['home', 'about', 'services', 'leadership', 'contact'].includes(hash)) {
+                navigateTo(hash);
+            } else {
+                navigateTo('home');
+            }
+
+            typeEffect();
+            animateParticles();
+            animateCounters();
+            calculateSavings();
+        };
+    </script>
+</body>
+</html>
